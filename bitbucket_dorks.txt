@@ -1,0 +1,59 @@
+# Bitbucket dork list.
+#
+# ONLY put assets you are authorised to monitor in here.
+# Replace example.com / exampleapp / targetbrand with your own scope.
+#
+# Sections switch context. '#' = comment, blank lines ignored.
+#
+#   [search]     search_term values for codesearch (INTERNAL mode, needs auth).
+#   [scope]      literal substrings. A FETCHED file or record must contain one
+#                of these (case-insensitive) or it is dropped.
+#   [workspaces] workspaces YOU own -- the only ones codesearch can reach.
+#   [seeds]      third-party workspace slugs to check (EXTERNAL mode).
+#   [files]      paths fetched from every candidate repo, no clone needed.
+#
+# READ THIS FIRST:
+# Bitbucket Cloud has NO global code search and NO global repository listing.
+# GET /2.0/repositories (the old public firehose) returns 404 and is gone from
+# the OpenAPI spec. codesearch is scoped to workspaces you can access and
+# returns 403 to non-members. robots.txt also blocks search engines from
+# bitbucket.org file contents, so site: dorking cannot see inside files.
+#
+# Consequence: for third parties there is NO discovery oracle. Every external
+# lookup needs a workspace slug handed to it from outside Bitbucket.
+# THE SEED LIST IS THE TOOL. Build it with --harvest over your own recon output.
+
+[search]
+# codesearch qualifiers: ext:, path:, repo:, project:, lang:, and/or/not.
+# NOTE: `branches:"true"` and `forks:"false"` only work as the ENTIRE filter
+# set -- they cannot be combined with ext:/path:/repo:. Plan two passes.
+password
+api_key
+client_secret
+AWS_SECRET_ACCESS_KEY
+ext:env
+ext:pem
+path:config
+
+[scope]
+example.com
+exampleapp
+targetbrand
+
+[workspaces]
+# Your own workspace slugs. Leave empty to use GET /2.0/user/workspaces.
+
+[seeds]
+# Third-party workspace slugs. One per line.
+# Populate with: python3 bitbucket_dorks.py --harvest ../recon-output --write-seeds
+
+[files]
+.env
+.env.local
+.env.production
+config/database.yml
+appsettings.json
+application.properties
+docker-compose.yml
+src/main/resources/application.yml
+.npmrc

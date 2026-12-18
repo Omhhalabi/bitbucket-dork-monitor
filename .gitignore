@@ -1,0 +1,19 @@
+# Scan output holds real hits against a real estate. Never commit it.
+Dorks Outputs/
+*_output_*.json
+output.json
+
+# Real scope, seed lists and run logs live on the runner, not in the public repo.
+# Anything with .local. in the name, and every log whatever the extension:
+# a sweep log holds the workspace slugs and repo names the search returned.
+ownership.txt
+seeds.txt
+*.local.*
+*.log
+
+# Shallow clones made by --clone
+.clones/
+
+.env
+__pycache__/
+*.pyc

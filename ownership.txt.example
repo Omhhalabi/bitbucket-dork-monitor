@@ -1,0 +1,14 @@
+# Hosts you own. A discovered credential is marked eligible for liveness
+# testing ONLY when the request that would carry it targets a host matching a
+# line here. Everything else is classified and masked, never sent.
+#
+# Copy to ownership.txt (gitignored) and put your real hosts in it.
+# A leading '*.' matches any subdomain.
+#
+# KNOWN GAP: a credential of yours saved against localhost / 127.0.0.1 matches
+# nothing here, so it is classified and never tested. The destination is the
+# only ownership evidence this tool has.
+
+*.example.com
+example.com
+*.exampleapp.com
